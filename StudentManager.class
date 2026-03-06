@@ -1,0 +1,81 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Objects;
+
+public class StudentManager {
+   private ArrayList<Student> students = new ArrayList();
+
+   public StudentManager() {
+   }
+
+   public boolean addStudent(Student var1) {
+      if (this.searchById(var1.getId()) != null) {
+         return false;
+      } else {
+         this.students.add(var1);
+         return true;
+      }
+   }
+
+   public boolean removeStudent(int var1) {
+      Student var2 = this.searchById(var1);
+      if (var2 != null) {
+         this.students.remove(var2);
+         return true;
+      } else {
+         return false;
+      }
+   }
+
+   public Student searchById(int var1) {
+      for(Student var3 : this.students) {
+         if (var3.getId() == var1) {
+            return var3;
+         }
+      }
+
+      return null;
+   }
+
+   public void displayAll() {
+      if (this.students.isEmpty()) {
+         System.out.println("No students found.");
+      } else {
+         for(Student var2 : this.students) {
+            System.out.println(var2);
+         }
+
+      }
+   }
+
+   public void sortByGpa() {
+      Collections.sort(this.students, new Comparator<Student>() {
+         {
+            Objects.requireNonNull(StudentManager.this);
+         }
+
+         public int compare(Student var1, Student var2) {
+            return Double.compare(var2.getGpa(), var1.getGpa());
+         }
+      });
+   }
+
+   public int countAboveGpa(double var1) {
+      return this.countAboveGpaHelper(var1, 0);
+   }
+
+   private int countAboveGpaHelper(double var1, int var3) {
+      if (var3 >= this.students.size()) {
+         return 0;
+      } else {
+         byte var4 = 0;
+         if (((Student)this.students.get(var3)).getGpa() > var1) {
+            var4 = 1;
+         }
+
+         return var4 + this.countAboveGpaHelper(var1, var3 + 1);
+      }
+   }
+}

@@ -1,0 +1,39 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+public class Student {
+   private int id;
+   private String name;
+   private double gpa;
+
+   public Student(int var1, String var2, double var3) {
+      this.id = var1;
+      this.name = var2;
+      this.gpa = var3;
+   }
+
+   public int getId() {
+      return this.id;
+   }
+
+   public String getName() {
+      return this.name;
+   }
+
+   public double getGpa() {
+      return this.gpa;
+   }
+
+   public void setName(String var1) {
+      this.name = var1;
+   }
+
+   public void setGpa(double var1) {
+      if (var1 >= (double)0.0F && var1 <= (double)4.0F) {
+         this.gpa = var1;
+      }
+
+   }
+
+   public String toString() {
+      return "ID: " + this.id + " | Name: " + this.name + " | GPA: " + this.gpa;
+   }
+}

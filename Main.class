@@ -1,0 +1,117 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+import java.util.Scanner;
+
+public class Main {
+   public Main() {
+   }
+
+   public static void main(String[] var0) {
+      Scanner var1 = new Scanner(System.in);
+      StudentManager var2 = new StudentManager();
+      int var3 = -1;
+
+      do {
+         System.out.println("\n=== Student Record Manager ===");
+         System.out.println("1. Add Student");
+         System.out.println("2. Remove Student");
+         System.out.println("3. Search Student");
+         System.out.println("4. Display All Students");
+         System.out.println("5. Sort by GPA");
+         System.out.println("6. Count Students Above GPA (Recursive)");
+         System.out.println("0. Exit");
+         System.out.print("Enter choice: ");
+         if (!var1.hasNextInt()) {
+            System.out.println("Invalid input. Please enter a number.");
+            var1.next();
+         } else {
+            var3 = var1.nextInt();
+            switch (var3) {
+               case 0:
+                  System.out.println("Exiting program...");
+                  break;
+               case 1:
+                  System.out.print("Enter ID: ");
+                  if (!var1.hasNextInt()) {
+                     System.out.println("Invalid ID.");
+                     var1.next();
+                  } else {
+                     int var4 = var1.nextInt();
+                     var1.nextLine();
+                     System.out.print("Enter Name: ");
+                     String var5 = var1.nextLine();
+                     System.out.print("Enter GPA (0.0 - 4.0): ");
+                     if (!var1.hasNextDouble()) {
+                        System.out.println("Invalid GPA.");
+                        var1.next();
+                     } else {
+                        double var6 = var1.nextDouble();
+                        if (!(var6 < (double)0.0F) && !(var6 > (double)4.0F)) {
+                           Student var8 = new Student(var4, var5, var6);
+                           if (var2.addStudent(var8)) {
+                              System.out.println("Student added successfully.");
+                           } else {
+                              System.out.println("Error: Duplicate ID. Student not added.");
+                           }
+                           continue;
+                        }
+
+                        System.out.println("GPA must be between 0.0 and 4.0.");
+                     }
+                  }
+                  break;
+               case 2:
+                  System.out.print("Enter ID to remove: ");
+                  if (!var1.hasNextInt()) {
+                     System.out.println("Invalid ID.");
+                     var1.next();
+                  } else {
+                     int var9 = var1.nextInt();
+                     if (var2.removeStudent(var9)) {
+                        System.out.println("Student removed.");
+                     } else {
+                        System.out.println("Student not found.");
+                     }
+                  }
+                  break;
+               case 3:
+                  System.out.print("Enter ID to search: ");
+                  if (!var1.hasNextInt()) {
+                     System.out.println("Invalid ID.");
+                     var1.next();
+                  } else {
+                     int var10 = var1.nextInt();
+                     Student var11 = var2.searchById(var10);
+                     if (var11 != null) {
+                        System.out.println(var11);
+                     } else {
+                        System.out.println("Student not found.");
+                     }
+                  }
+                  break;
+               case 4:
+                  var2.displayAll();
+                  break;
+               case 5:
+                  var2.sortByGpa();
+                  System.out.println("Students sorted by GPA (highest to lowest).");
+                  break;
+               case 6:
+                  System.out.print("Enter GPA threshold: ");
+                  if (!var1.hasNextDouble()) {
+                     System.out.println("Invalid GPA.");
+                     var1.next();
+                  } else {
+                     double var12 = var1.nextDouble();
+                     int var14 = var2.countAboveGpa(var12);
+                     System.out.println("Students above " + var12 + ": " + var14);
+                  }
+                  break;
+               default:
+                  System.out.println("Invalid choice. Try again.");
+            }
+         }
+      } while(var3 != 0);
+
+      var1.close();
+   }
+}
